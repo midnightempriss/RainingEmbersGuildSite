@@ -138,6 +138,32 @@
     });
   }
 
+  /* -------- Calendar iframe reset -------- */
+  var calendarResetButton = document.getElementById('calendar-reset-button');
+  if (calendarResetButton) {
+    calendarResetButton.addEventListener('click', function () {
+      var targetId = this.getAttribute('data-calendar-target');
+      var calendarFrame = targetId ? document.getElementById(targetId) : null;
+      if (!calendarFrame) return;
+
+      var calendarHome = calendarFrame.getAttribute('data-calendar-home') || calendarFrame.getAttribute('src');
+      if (!calendarHome) return;
+
+      var currentScrollX = window.pageXOffset || document.documentElement.scrollLeft;
+      var currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+      try {
+        calendarFrame.contentWindow.location.href = calendarHome;
+      } catch (error) {
+        calendarFrame.src = calendarHome;
+      }
+
+      window.setTimeout(function () {
+        window.scrollTo(currentScrollX, currentScrollY);
+      }, 0);
+    });
+  }
+
   /* -------- Nav scroll shadow -------- */
   var mainNav = document.querySelector('.main-nav');
   if (mainNav) {

@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="Raining Embers guild calendar and upcoming events.">
   <meta name="twitter:image" content="https://rainingembers.org/images/tn.jpg">
   <title>Raining Embers | Calendar</title>
-  <link rel="stylesheet" href="css/style.css?v=20260513-4">
+  <link rel="stylesheet" href="css/style.css?v=20260524-2">
   <link rel="icon" href="images/guild-logo.png" type="image/png">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-16E43FQDC7"></script>
@@ -99,9 +99,11 @@
 
     <!-- ===================== CALENDAR EMBED ===================== -->
     <section class="content-section calendar-section" id="calendar-section">
-      <p class="calendar-timezone-note reveal">Times are in the EST timezone</p>
+      <div class="calendar-controls reveal">
+        <button type="button" class="btn-ember calendar-reset-button" id="calendar-reset-button" data-calendar-target="raid-helper-calendar">Back to Calendar</button>
+      </div>
       <div class="calendar-embed-container reveal" id="calendar-embed">
-        <iframe src="https://calendar.google.com/calendar/embed?height=1000&amp;wkst=1&amp;ctz=America%2FNew_York&amp;mode=MONTH&amp;src=MjE0NTI0ZDJkOWYzNGMxMzUxMTJiMjZmM2ZmZmJiODg4YWJiYTgxNjNlYmEwMDIyZmRmOTM4NzA3NDQ1Zjk5YkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23f4511e" style="border:solid 1px #777" width="1000" height="1000" frameborder="0" scrolling="no"></iframe>
+        <iframe id="raid-helper-calendar" src="https://raid-helper.xyz/calendar/1300155439803269130/BhLN7kKZ2p4jyr0JMk3e" data-calendar-home="https://raid-helper.xyz/calendar/1300155439803269130/BhLN7kKZ2p4jyr0JMk3e" title="Raining Embers Raid Helper calendar" width="1000" height="1800" frameborder="0" scrolling="no" loading="lazy"></iframe>
       </div>
     </section>
 
@@ -139,6 +141,6 @@
 
   </div><!-- /.page-wrapper -->
 
-  <script src="js/main.js?v=20260512-2"></script>
+  <script src="js/main.js?v=20260524-2"></script>
 </body>
 </html>

@@ -710,7 +710,7 @@ img {
 .calendar-embed-container {
   width: min(100%, 1400px);
   height: calc(100vh - var(--nav-height) - 72px);
-  min-height: 720px;
+  min-height: 1800px;
   margin: 0 auto;
   background: #ffffff;
   border: var(--border-ember);
@@ -730,6 +730,19 @@ img {
   text-transform: uppercase;
   color: var(--color-gold);
   text-shadow: 0 0 12px rgba(245,166,35,0.35);
+}
+
+.calendar-controls {
+  width: min(100%, 1400px);
+  margin: 0 auto 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.calendar-reset-button {
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 0.8rem;
 }
 
 .calendar-embed-container iframe {
@@ -1255,7 +1268,7 @@ img {
   }
 
   .calendar-embed-container {
-    min-height: calc(100vh - var(--nav-height));
+    min-height: 1800px;
   }
 
   .hero-content .tagline {
