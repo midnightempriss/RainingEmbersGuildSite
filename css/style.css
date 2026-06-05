@@ -801,6 +801,65 @@ img {
   max-width: none !important;
 }
 
+/* ---------- Livestream ---------- */
+.livestream-section {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - var(--nav-height));
+  padding: 48px clamp(18px, 4vw, 72px) 90px;
+}
+
+.livestream-grid {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 350px);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.twitch-player-panel,
+.twitch-chat-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--color-bg-card), rgba(30,24,18,0.88));
+  border: var(--border-ember);
+  border-radius: 12px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+.twitch-player-panel::before,
+.twitch-chat-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--color-ember), var(--color-gold), var(--color-ember), transparent);
+  box-shadow: 0 0 15px rgba(232,98,30,0.5);
+}
+
+.twitch-player-panel {
+  aspect-ratio: 16 / 9;
+  min-height: 500px;
+}
+
+.twitch-chat-panel {
+  min-height: 500px;
+}
+
+#twitch-embed,
+#twitch-embed iframe,
+#chat_embed {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 500px;
+  border: 0;
+}
+
 /* ---------- Bluesky Feed ---------- */
 .bluesky-feed-section {
   width: 100%;
@@ -1218,6 +1277,23 @@ img {
 
   .calendar-section {
     padding: 28px 12px 70px;
+  }
+
+  .livestream-section {
+    padding: 28px 12px 70px;
+  }
+
+  .livestream-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .twitch-player-panel {
+    min-height: 0;
+  }
+
+  .twitch-player-panel #twitch-embed,
+  .twitch-player-panel #twitch-embed iframe {
+    min-height: 0;
   }
 }
 

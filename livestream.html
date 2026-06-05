@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch the Raining Embers guild Twitch livestream and join the stream chat.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raining Embers">
+  <meta property="og:title" content="Raining Embers | Livestream">
+  <meta property="og:description" content="Watch the Raining Embers guild Twitch livestream and join the stream chat.">
+  <meta property="og:url" content="https://rainingembers.org/livestream.html">
+  <meta property="og:image" content="https://rainingembers.org/images/tn.jpg">
+  <meta property="og:image:secure_url" content="https://rainingembers.org/images/tn.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Raining Embers guild banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raining Embers | Livestream">
+  <meta name="twitter:description" content="Watch the Raining Embers guild Twitch livestream and join the stream chat.">
+  <meta name="twitter:image" content="https://rainingembers.org/images/tn.jpg">
+  <title>Raining Embers | Livestream</title>
+  <link rel="stylesheet" href="css/style.css?v=20260605-1">
+  <link rel="icon" href="images/guild-logo.png" type="image/png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-16E43FQDC7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-16E43FQDC7');
+  </script>
+</head>
+<body>
+
+  <!-- Animated floating ember particles -->
+  <canvas id="ember-canvas"></canvas>
+
+  <div class="page-wrapper">
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="main-nav" id="main-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" id="nav-logo">
+          <img src="images/guild-logo.png" alt="Raining Embers Logo">
+          <span>&nbsp;</span>
+        </a>
+
+        <div class="nav-social" aria-label="Social media links">
+          <a href="https://www.youtube.com/channel/UCdnkn_n044hLzJLzHUadt3Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.321-42.003 24.947-48.284 48.597C14.933 166.95 14.933 256.388 14.933 256.388s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.781 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zM232.145 337.591V175.185l142.739 81.205-142.739 81.201z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/RainingEmbersGuild" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@raining_embers" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 448 512"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg>
+          </a>
+          <a href="https://bsky.app/profile/rainingembersguild.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+            <svg viewBox="0 0 568 501"><path d="M123.121 33.664C188.241 82.552 258.241 181.567 284 234.728c25.759-53.161 95.759-152.176 160.879-201.064C491.866-1.611 568-28.906 568 57.979c0 17.352-9.954 145.726-15.79 166.568-20.275 72.453-94.155 90.933-159.875 79.746 114.964 19.573 144.141 84.552 80.976 149.53-119.968 123.536-172.408-30.998-185.713-70.596-2.438-7.258-3.579-10.66-3.598-7.772-.019-2.888-1.16.514-3.598 7.772-13.305 39.598-65.745 194.132-185.713 70.596-63.165-64.978-33.988-129.957 80.976-149.53-65.72 11.187-139.6-7.293-159.875-79.746C9.954 203.705 0 75.331 0 57.979 0-28.906 76.134-1.611 123.121 33.664Z"/></svg>
+          </a>
+        </div>
+
+        <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="guild-info.html" id="nav-guild-info">Guild Info</a></li>
+          <li><a href="roster.html" id="nav-roster">Roster</a></li>
+          <li><a href="calendar.html" id="nav-calendar">Calendar</a></li>
+          <li><a href="countdowns.html" id="nav-countdowns">Raid Night Countdowns</a></li>
+          <li><a href="bluesky-feed.html" id="nav-bluesky-feed">Bluesky Feed</a></li>
+          <li><a href="social-feeds.html" id="nav-social-feeds">Social Feeds</a></li>
+          <li><a href="livestream.html" class="active" id="nav-livestream">Livestream</a></li>
+          <li><a href="invite.html" id="nav-invite">Join Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="hero" id="page-hero" style="min-height:50vh;">
+      <div class="hero-bg">
+        <img src="images/hero-banner.png" alt="Livestream Banner">
+      </div>
+      <div class="hero-content">
+        <h1>&nbsp;</h1>
+        <h1>Livestream</h1>
+        <p class="tagline">Raining Embers on Twitch</p>
+        <p>Watch the guild stream and hang out with the community live.</p>
+      </div>
+    </section>
+
+    <!-- ===================== DIVIDER ===================== -->
+    <hr class="section-divider">
+
+    <!-- ===================== TWITCH LIVESTREAM ===================== -->
+    <section class="content-section livestream-section" id="livestream-section">
+      <div class="livestream-grid reveal">
+        <div class="twitch-player-panel">
+          <div id="twitch-embed"></div>
+        </div>
+
+        <div class="twitch-chat-panel">
+          <iframe
+            id="chat_embed"
+            src="https://www.twitch.tv/embed/rainingembersguild/chat?parent=rainingembers.org"
+            height="500"
+            width="350"
+            title="Raining Embers Twitch chat">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="main-footer" id="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">Raining Embers</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="guild-info.html">Guild Info</a></li>
+          <li><a href="roster.html">Roster</a></li>
+          <li><a href="calendar.html">Calendar</a></li>
+          <li><a href="countdowns.html">Raid Night Countdowns</a></li>
+          <li><a href="bluesky-feed.html">Bluesky Feed</a></li>
+          <li><a href="social-feeds.html">Social Feeds</a></li>
+          <li><a href="livestream.html">Livestream</a></li>
+          <li><a href="invite.html">Join Us</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/channel/UCdnkn_n044hLzJLzHUadt3Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.321-42.003 24.947-48.284 48.597C14.933 166.95 14.933 256.388 14.933 256.388s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.781 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zM232.145 337.591V175.185l142.739 81.205-142.739 81.201z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/RainingEmbersGuild" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@raining_embers" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 448 512"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14Z"/></svg>
+          </a>
+          <a href="https://bsky.app/profile/rainingembersguild.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+            <svg viewBox="0 0 568 501"><path d="M123.121 33.664C188.241 82.552 258.241 181.567 284 234.728c25.759-53.161 95.759-152.176 160.879-201.064C491.866-1.611 568-28.906 568 57.979c0 17.352-9.954 145.726-15.79 166.568-20.275 72.453-94.155 90.933-159.875 79.746 114.964 19.573 144.141 84.552 80.976 149.53-119.968 123.536-172.408-30.998-185.713-70.596-2.438-7.258-3.579-10.66-3.598-7.772-.019-2.888-1.16.514-3.598 7.772-13.305 39.598-65.745 194.132-185.713 70.596-63.165-64.978-33.988-129.957 80.976-149.53-65.72 11.187-139.6-7.293-159.875-79.746C9.954 203.705 0 75.331 0 57.979 0-28.906 76.134-1.611 123.121 33.664Z"/></svg>
+          </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 <span class="ember-text">Raining Embers</span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+  <script src="https://player.twitch.tv/js/embed/v1.js"></script>
+  <script>
+    new Twitch.Player("twitch-embed", {
+      channel: "rainingembersguild",
+      parent: ["rainingembers.org"],
+      width: "100%",
+      height: "100%"
+    });
+  </script>
+  <script src="js/main.js?v=20260512-2"></script>
+</body>
+</html>
