@@ -704,7 +704,7 @@ img {
 }
 
 .leaders-grid-officers {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .leaders-grid-pair {
@@ -739,6 +739,22 @@ img {
   border-bottom: 1px solid rgba(232,98,30,0.24);
 }
 
+.leader-image-link {
+  display: block;
+  color: inherit;
+}
+
+.leader-image-link:hover,
+.leader-image-link:focus-visible {
+  color: inherit;
+  text-shadow: none;
+}
+
+.leader-image-link:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: -3px;
+}
+
 .leader-card-body {
   padding: 18px 18px 20px;
   text-align: center;
@@ -756,6 +772,99 @@ img {
   font-size: 0.92rem;
   color: var(--color-text-muted);
   line-height: 1.55;
+}
+
+/* ---------- Leader Profile ---------- */
+.leader-profile-section {
+  max-width: 1180px;
+  padding-top: calc(var(--nav-height) + 70px);
+}
+
+.leader-profile-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 5vw, 46px);
+  background:
+    radial-gradient(circle at 14% 14%, rgba(245,166,35,0.14), transparent 28%),
+    linear-gradient(145deg, rgba(26,20,16,0.94), rgba(12,10,8,0.96));
+  border: var(--border-ember);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.34);
+}
+
+.leader-profile-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), var(--color-fire), var(--color-ember), transparent);
+  box-shadow: 0 0 18px rgba(255,106,0,0.45);
+}
+
+.leader-profile-photo-panel,
+.leader-profile-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.leader-profile-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  padding: clamp(18px, 4vw, 34px);
+  background:
+    radial-gradient(circle at 50% 26%, rgba(245,166,35,0.22), transparent 32%),
+    linear-gradient(145deg, #241c14, #080504);
+  border: 1px solid rgba(232,98,30,0.32);
+  border-radius: 8px;
+  box-shadow: inset 0 0 24px rgba(232,98,30,0.05), 0 12px 28px rgba(0,0,0,0.24);
+}
+
+.leader-profile-kicker {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border: 1px solid rgba(245,166,35,0.35);
+  border-radius: 999px;
+  background: rgba(245,166,35,0.08);
+}
+
+.leader-profile-copy h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.35rem, 5vw, 4.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-text-heading);
+  text-shadow: var(--glow-text);
+}
+
+.leader-profile-about {
+  max-width: 620px;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+.leader-profile-actions {
+  margin-top: 34px;
+  text-align: center;
+}
+
+.leader-armory-button {
+  min-width: 220px;
 }
 
 /* ---------- Invite / Embed Section ---------- */
@@ -886,54 +995,6 @@ img {
   border: 0;
 }
 
-/* ---------- Social Feed ---------- */
-.social-feed-section {
-  width: 100%;
-  max-width: none;
-  min-height: calc(100vh - var(--nav-height));
-  padding: 0;
-}
-
-.social-feed-container {
-  width: 100%;
-  min-height: calc(100vh - var(--nav-height));
-  margin: 0 auto;
-}
-
-.social-feed-container > [class^="elfsight-app-"],
-.social-feed-container > [class*=" elfsight-app-"] {
-  width: 100%;
-  min-height: calc(100vh - var(--nav-height));
-}
-
-.social-feed-container iframe {
-  width: 100% !important;
-  min-height: calc(100vh - var(--nav-height));
-}
-
-.social-feed-container .es-embed-root,
-.social-feed-container .es-widget-background-container,
-.social-feed-container .es-widget-background-wrapper,
-.social-feed-container .es-widget-background-content {
-  width: 100% !important;
-  max-width: none !important;
-  min-height: calc(100vh - var(--nav-height));
-}
-
-.social-feed-container [class*="Main__Inner-"],
-.social-feed-container [class*="Layout__LayoutContainer-"],
-.social-feed-container .es-tabs-container,
-.social-feed-container .es-tabs-slider-container,
-.social-feed-container .es-tabs-slider-inner {
-  width: 100% !important;
-  max-width: none !important;
-}
-
-.social-feed-container .es-grid-layout {
-  width: 100% !important;
-  max-width: none !important;
-}
-
 /* ---------- Livestream ---------- */
 .livestream-section {
   width: 100%;
@@ -991,33 +1052,6 @@ img {
   height: 100% !important;
   min-height: 500px;
   border: 0;
-}
-
-/* ---------- Bluesky Feed ---------- */
-.bluesky-feed-section {
-  width: 100%;
-  max-width: none;
-  min-height: calc(100vh - var(--nav-height));
-  padding: 48px 20px 80px;
-}
-
-.bluesky-feed-container {
-  width: 100%;
-  overflow-x: auto;
-}
-
-#embedbsky-com-timeline-embed {
-  max-width: 100%;
-  margin: 0 auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-#embedbsky-com-timeline-embed::-webkit-scrollbar,
-#embedbsky-com-timeline-embed *::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
 }
 
 /* ---------- Raid Night Countdowns ---------- */
@@ -1409,6 +1443,19 @@ img {
   .leaders-grid-officers,
   .leaders-grid-pair {
     grid-template-columns: 1fr;
+  }
+
+  .leader-profile-section {
+    padding-top: calc(var(--nav-height) + 42px);
+  }
+
+  .leader-profile-shell {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .leader-profile-about {
+    max-width: none;
   }
 
   .invite-container {
