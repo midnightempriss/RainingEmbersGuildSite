@@ -704,7 +704,15 @@ img {
 }
 
 .leaders-grid-officers {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(260px, 360px));
+  justify-content: center;
+}
+
+.leaders-grid-officers .leader-card-center {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
 }
 
 .leaders-grid-pair {
@@ -772,6 +780,13 @@ img {
   font-size: 0.92rem;
   color: var(--color-text-muted);
   line-height: 1.55;
+}
+
+.leader-card-title {
+  margin-top: 8px;
+  color: var(--color-ember-bright);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* ---------- Leader Profile ---------- */
@@ -1443,6 +1458,11 @@ img {
   .leaders-grid-officers,
   .leaders-grid-pair {
     grid-template-columns: 1fr;
+  }
+
+  .leaders-grid-officers .leader-card-center {
+    grid-column: auto;
+    max-width: none;
   }
 
   .leader-profile-section {
